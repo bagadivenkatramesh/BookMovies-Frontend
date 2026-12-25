@@ -1,6 +1,29 @@
 import { apiClient } from './apiClient'
 import { asArray } from '../utils/collections'
 
+// Paginated movie listing with combined filters
+export async function getMovies({
+  page = 0,
+  size = 10,
+  sort = 'name,asc',
+  keyword,
+  genre,
+  language,
+}) {
+  const { data } = await apiClient.get('/api/movie/browse', {
+    params: {
+      page,
+      size,
+      sort,
+      keyword: keyword || undefined,
+      genre: genre || undefined,
+      language: language || undefined,
+    },
+  })
+
+  return data
+}
+
 export async function getAllMovies() {
   const { data } = await apiClient.get('/api/movie/get_all_movies')
   return asArray(data)
