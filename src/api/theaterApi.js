@@ -8,6 +8,24 @@ export async function getTheatersByLocation(location) {
   return asArray(data)
 }
 
+export async function searchTheaters({
+  location,
+  name,
+  page = 0,
+  size = 10,
+}) {
+  const { data } = await apiClient.get('/api/theater/search', {
+    params: {
+      location,
+      name: name || undefined,
+      page,
+      size,
+    },
+  })
+
+  return data
+}
+
 export async function addTheater(payload) {
   const { data } = await apiClient.post('/api/theater/add_theater', payload)
   return data

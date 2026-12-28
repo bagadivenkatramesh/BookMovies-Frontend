@@ -6,6 +6,42 @@ export async function getAllShows() {
   return asArray(data)
 }
 
+export async function searchShows({
+  keyword,
+  movieId,
+  theaterId,
+  location,
+  genre,
+  language,
+  fromTime,
+  toTime,
+  minPrice,
+  maxPrice,
+  page = 0,
+  size = 10,
+  sort = 'time,asc',
+}) {
+  const { data } = await apiClient.get('/api/show/search', {
+    params: {
+      keyword: keyword || undefined,
+      movieId: movieId || undefined,
+      theaterId: theaterId || undefined,
+      location: location || undefined,
+      genre: genre || undefined,
+      language: language || undefined,
+      fromTime: fromTime || undefined,
+      toTime: toTime || undefined,
+      minPrice: minPrice !== '' && minPrice != null ? minPrice : undefined,
+      maxPrice: maxPrice !== '' && maxPrice != null ? maxPrice : undefined,
+      page,
+      size,
+      sort,
+    },
+  })
+
+  return data
+}
+
 export async function getShowsByMovie(movieId) {
   const { data } = await apiClient.get(`/api/show/get_shows_by_movie/${movieId}`)
   return asArray(data)

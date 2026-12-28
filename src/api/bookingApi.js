@@ -15,22 +15,56 @@ export async function getMyBookings() {
   return asArray(data)
 }
 
+export async function searchMyBookings(filters = {}) {
+  const { data } = await apiClient.get('/api/booking/my_bookings/search', {
+    params: buildSearchParams(filters),
+  })
+  return data
+}
+
 export async function getBookingsForShow(showId) {
-  const { data } = await apiClient.get(`/api/booking/get_bookings_for_show/${showId}`)
+  const { data } = await apiClient.get(
+    `/api/booking/get_bookings_for_show/${showId}`
+  )
   return asArray(data)
 }
 
 export async function confirmBooking(bookingId) {
-  const { data } = await apiClient.put(`/api/booking/confirm_booking/${bookingId}`)
+  const { data } = await apiClient.put(
+    `/api/booking/confirm_booking/${bookingId}`
+  )
   return data
 }
 
 export async function cancelBooking(bookingId) {
-  const { data } = await apiClient.put(`/api/booking/cancel_booking/${bookingId}`)
+  const { data } = await apiClient.put(
+    `/api/booking/cancel_booking/${bookingId}`
+  )
   return data
 }
 
 export async function getBookingsByStatus(bookingStatus) {
-  const { data } = await apiClient.get(`/api/booking/get_bookings_by_status/${bookingStatus}`)
+  const { data } = await apiClient.get(
+    `/api/booking/get_bookings_by_status/${bookingStatus}`
+  )
   return asArray(data)
+}
+
+export async function searchAdminBookings(filters = {}) {
+  const { data } = await apiClient.get('/api/booking/admin/search', {
+    params: buildSearchParams(filters),
+  })
+  return data
+}
+
+function buildSearchParams(filters) {
+  const params = {}
+
+  Object.entries(filters).forEach(([key, value]) => {
+    if (value !== '' && value !== null && value !== undefined) {
+      params[key] = value
+    }
+  })
+
+  return params
 }
