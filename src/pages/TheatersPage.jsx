@@ -7,14 +7,6 @@ import AuthRequired from '../components/common/AuthRequired'
 import ShowList from '../components/shows/ShowList'
 import { extractErrorMessage } from '../utils/errors'
 
-const LOCATIONS = [
-  'Bangalore',
-  'Hyderabad',
-  'Chennai',
-  'Mumbai',
-  'Thiruvananthapuram',
-]
-
 const PAGE_SIZE = 10
 
 export default function TheatersPage() {
@@ -65,32 +57,6 @@ export default function TheatersPage() {
     }
   }
 
-  // Automatically fetch theaters whenever the selected city changes.
-  function handleLocationChange(event) {
-    const selectedLocation = event.target.value
-
-    setLocation(selectedLocation)
-    setName('')
-    setAppliedName('')
-    setSelectedTheater(null)
-    setShows([])
-    setShowError('')
-    setPage(0)
-
-    if (!selectedLocation) {
-      setTheaters([])
-      setTotalPages(0)
-      setTotalElements(0)
-      setSearched(false)
-      setError('')
-      return
-    }
-
-    setAppliedLocation(selectedLocation)
-    fetchTheaters(selectedLocation, '', 0)
-  }
-
-  // Search by theater name within the currently selected city.
   async function search(event) {
     event?.preventDefault()
 
@@ -98,7 +64,7 @@ export default function TheatersPage() {
     const nameQuery = name.trim()
 
     if (!locationQuery) {
-      setError('Select a location to search theaters.')
+      setError('Enter a location to search theaters.')
       return
     }
 
@@ -171,19 +137,14 @@ export default function TheatersPage() {
         <form className="filters mt-lg" onSubmit={search}>
           <div className="field full" style={{ gridColumn: '1 / span 3' }}>
             <label htmlFor="location">Location</label>
-            <select
+            <input
               id="location"
-              className="select"
+              className="input"
+              type="text"
+              placeholder="Enter a city or location"
               value={location}
-              onChange={handleLocationChange}
-            >
-              <option value="">Select a city</option>
-              {LOCATIONS.map((city) => (
-                <option key={city} value={city}>
-                  {city}
-                </option>
-              ))}
-            </select>
+              onChange={(event) => setLocation(event.target.value)}
+            />
           </div>
 
           <div className="field full" style={{ gridColumn: '1 / span 3' }}>
