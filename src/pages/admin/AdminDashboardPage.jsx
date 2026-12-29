@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { getAllMovies } from '../../api/movieApi'
+import { getMovies } from '../../api/movieApi'
 import { getAllShows } from '../../api/showApi'
 import { getBookingsByStatus } from '../../api/bookingApi'
 import PageState from '../../components/common/PageState'
@@ -18,14 +18,14 @@ export default function AdminDashboardPage() {
       setError('')
       try {
         const [movies, shows, pending, confirmed] = await Promise.all([
-          getAllMovies(),
+          getMovies({ page: 0, size: 1 }),
           getAllShows(),
           getBookingsByStatus('PENDING').catch(() => []),
           getBookingsByStatus('CONFIRMED').catch(() => []),
         ])
         if (!cancelled) {
           setStats({
-            movies: movies.length,
+            movies: movies.totalElements,
             shows: shows.length,
             pending: pending.length,
             confirmed: confirmed.length,
