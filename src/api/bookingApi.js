@@ -10,9 +10,16 @@ export async function createBooking({ numberOfSeats, seatNumbers, showId }) {
   return data
 }
 
-export async function getMyBookings() {
-  const { data } = await apiClient.get('/api/booking/my_bookings')
-  return asArray(data)
+export async function getMyBookings({
+  page = 0,
+  size = 10,
+  sort = 'bookingTime,desc',
+} = {}) {
+  const { data } = await apiClient.get('/api/booking/my_bookings', {
+    params: { page, size, sort },
+  })
+
+  return data
 }
 
 export async function searchMyBookings(filters = {}) {
@@ -51,7 +58,7 @@ export async function getBookingsByStatus(bookingStatus) {
 }
 
 export async function searchAdminBookings(filters = {}) {
-  const { data } = await apiClient.get('/api/booking/admin/search', {
+  const { data } = await apiClient.get('/api/booking/admin/bookings?page=0&size=10&sort=bookingTime,desc', {
     params: buildSearchParams(filters),
   })
   return data
